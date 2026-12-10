@@ -525,4 +525,10 @@ To search, use:
 """
     
     back_keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="📁 View All Files"
+    [
+        InlineKeyboardButton(
+            text="📂 View All Files",
+            callback_data="view_files"
+        )
+    ]
+])
