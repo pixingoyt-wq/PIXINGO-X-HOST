@@ -25,31 +25,22 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-TOKEN = os.getenv('9055657718:AAErQYrwD8-VFyybdkpro-zb4uVDs4GFhe8')
-OWNER_ID_STR = os.getenv('7971015958')
-ADMIN_ID_STR = os.getenv('7971015958')
-YOUR_USERNAME = os.getenv('@pixingo_back')
-UPDATE_CHANNEL = os.getenv('https://t.me/+aLR_0zKVn2g4YTll')
+TOKEN = os.getenv("9055657718:AAErQYrwD8-VFyybdkpro-zb4uVDs4GFhe8")
+
+OWNER_ID_STR = os.getenv("7971015958")
+ADMIN_ID_STR = os.getenv("7971015958")
+
+YOUR_USERNAME = os.getenv("YOUR_USERNAME", "@pixingo_back")
+UPDATE_CHANNEL = os.getenv("https://t.me/+aLR_0zKVn2g4YTll")
 
 if not TOKEN:
-    logger.error("BOT_TOKEN not found in environment variables!")
-    raise ValueError("BOT_TOKEN is required. Please set it in .env file or environment variables.")
+    raise ValueError("BOT_TOKEN is missing!")
 
 if not OWNER_ID_STR or not ADMIN_ID_STR:
-    logger.error("OWNER_ID or ADMIN_ID not found in environment variables!")
-    raise ValueError("OWNER_ID and ADMIN_ID are required. Please set them in .env file.")
+    raise ValueError("OWNER_ID or ADMIN_ID is missing!")
 
-try:
-    OWNER_ID = int(OWNER_ID_STR)
-    ADMIN_ID = int(ADMIN_ID_STR)
-except ValueError:
-    logger.error("OWNER_ID or ADMIN_ID must be valid integers!")
-    raise
-
-YOUR_USERNAME = '@pixingo_back'
-UPDATE_CHANNEL = 'https://t.me/+aLR_0zKVn2g4YTll'
-YOUTUBE_CHANNEL = 'https://youtube.com/@pixingomodzz?si=EnrK8jVNOiqK73sU'
-CHANNEL_USERNAME = '@' + UPDATE_CHANNEL.rstrip('/').split('/')[-1]
+OWNER_ID = int(OWNER_ID_STR)
+ADMIN_ID = int(ADMIN_ID_STR)
 
 BASE_DIR = Path(__file__).parent.absolute()
 UPLOAD_BOTS_DIR = BASE_DIR / 'upload_bots'
